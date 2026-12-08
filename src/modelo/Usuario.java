@@ -56,7 +56,7 @@ public class Usuario {
         if (!matricula.matches("^[0-9]{10,12}$")) {
             throw new IllegalArgumentException("La matrícula debe contener solo números (entre 10 y 12 dígitos).");
         }
-        this.matricula = matricula.trim();
+        this.matricula = matriculaLimpia;
     }
 
     public String getContraseña() {
