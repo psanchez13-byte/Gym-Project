@@ -1,7 +1,7 @@
 package vista;
 
 import controlador.TestFisicoControlador;
-import modelo.TestFisico;
+import modelo.Nivel;
 
 import javax.swing.*;
 import java.awt.*;
@@ -91,7 +91,7 @@ public class VistaTestFisico extends JDialog {
 
     private void completarTest() {
         try {
-            TestFisico.Nivel nivel = controlador.completarTest(
+            Nivel nivel = controlador.completarTest(
                     cajaLagartijas.getText(),
                     cajaSentadillas.getText(),
                     cajaAbdominales.getText()

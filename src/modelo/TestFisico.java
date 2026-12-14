@@ -1,11 +1,7 @@
 package modelo;
 
 public class TestFisico {
-    public enum Nivel {
-        PRINCIPIANTE,
-        INTERMEDIO,
-        AVANZADO
-    }
+
 
     public int puntosLagartijas(int reps, String genero) {
         if (genero.equals("M")) {

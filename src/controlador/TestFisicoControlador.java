@@ -3,12 +3,13 @@ package controlador;
 import datos.GestorUsuariosCSV;
 import modelo.TestFisico;
 import modelo.Usuario;
+import modelo.Nivel;
 
 /**
  * Coordina la validación y el guardado del test físico inicial.
- * Comprueba si el usuario tiene un nivel reconocido antes de acceder a su rutina.
+ * Comprueba si el usuario tiene un nivel reconocido antes
+ * de acceder a su rutina.
  */
-
 public class TestFisicoControlador {
 
     private final Usuario usuario;
@@ -16,7 +17,6 @@ public class TestFisicoControlador {
     private final GestorUsuariosCSV gestor = new GestorUsuariosCSV();
 
     // Vincula el test con el usuario que inició sesión.
-
     public TestFisicoControlador(Usuario usuario) {
         if (usuario == null) {
             throw new IllegalArgumentException(
@@ -27,7 +27,7 @@ public class TestFisicoControlador {
         this.usuario = usuario;
     }
 
-    // Solo considera completo el test si existe un nivel reconocido.
+    // Comprueba si el usuario posee un nivel reconocido por el enum.
     public boolean tieneTestRealizado() {
         String nivel = usuario.getNivel();
 
@@ -36,7 +36,7 @@ public class TestFisicoControlador {
         }
 
         try {
-            TestFisico.Nivel.valueOf(nivel);
+            Nivel.valueOf(nivel);
             return true;
         } catch (IllegalArgumentException ex) {
             return false;
@@ -44,7 +44,7 @@ public class TestFisicoControlador {
     }
 
     // Valida las respuestas, calcula el nivel y guarda el resultado.
-    public TestFisico.Nivel completarTest(
+    public Nivel completarTest(
             String lagartijasTexto,
             String sentadillasTexto,
             String abdominalesTexto) {
@@ -55,23 +55,26 @@ public class TestFisicoControlador {
 
         String genero = usuario.getGenero();
 
+        // Verifica que el género permita realizar la evaluación.
         if (!"M".equals(genero) && !"F".equals(genero)) {
             throw new IllegalArgumentException(
                     "El usuario debe tener registrado su sexo como M o F."
             );
         }
 
-        TestFisico.Nivel nivel = test.calcularNivel(
+        // Solicita al modelo el cálculo del nivel físico.
+        Nivel nivel = test.calcularNivel(
                 lagartijas, sentadillas, abdominales, genero
         );
 
+        // Conserva el nivel anterior antes de actualizarlo.
         String nivelAnterior = usuario.getNivel();
         usuario.setNivel(nivel.name());
 
         try {
             gestor.actualizarUsuario(usuario);
         } catch (RuntimeException ex) {
-            // Si falla el guardado, no dejamos el test aprobado en memoria.
+            // Intenta restaurar el nivel anterior si falla el guardado.
             usuario.setNivel(nivelAnterior);
             throw ex;
         }
@@ -79,8 +82,7 @@ public class TestFisicoControlador {
         return nivel;
     }
 
-    // Convierte el texto a un número entero y rechaza valores negativos.
-
+    // Convierte el texto a un entero y rechaza valores negativos.
     private int convertirRepeticiones(String texto) {
         int repeticiones;
 
