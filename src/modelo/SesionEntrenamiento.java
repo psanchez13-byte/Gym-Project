@@ -100,14 +100,6 @@ public class SesionEntrenamiento {
         return Collections.unmodifiableList(ejercicios);
     }
 
-    /**
-     * Obtiene la cantidad de ejercicios registrados.
-     *
-     * @return Número de ejercicios de la sesión.
-     */
-    public int getCantidadEjercicios() {
-        return ejercicios.size();
-    }
 
     // Obtiene la matrícula del usuario.
     public String getMatricula() {
