@@ -1,4 +1,6 @@
 package vista;
+import tools.Herramientas;
+
 import javax.swing.*;
 import java.awt.Color;
 

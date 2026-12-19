@@ -2,6 +2,8 @@ package vista;
 
 import controlador.AdminUsuariosControlador;
 import modelo.Usuario;
+import tools.Herramientas;
+
 import javax.swing.*;
 import java.awt.*;
 import java.util.List;

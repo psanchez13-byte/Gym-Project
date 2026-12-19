@@ -2,6 +2,7 @@ package vista;
 
 import controlador.loginControlador;
 import modelo.Usuario;
+import tools.Herramientas;
 
 import javax.swing.*;
 import java.awt.*;

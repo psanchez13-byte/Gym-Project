@@ -2,6 +2,8 @@ package vista;
 
 import controlador.TestFisicoControlador;
 import modelo.Usuario;
+import tools.Herramientas;
+
 import javax.swing.*;
 import java.awt.*;
 
